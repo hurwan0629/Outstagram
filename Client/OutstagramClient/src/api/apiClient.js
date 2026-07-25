@@ -8,7 +8,7 @@ export default async function apiFetch({ path, options = {}}) {
   const headers = {
     ...(options.body instanceof FormData
       ? {}
-      : { "Content-Type": "applicaion/json" }
+      : { "Content-Type": "application/json" }
     ),
     ...(options.headers || {})
   }

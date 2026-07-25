@@ -1,0 +1,150 @@
+:global(.edit-page-message) {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #fbf7ef;
+  color: #24211d;
+  font-size: 20px;
+}
+
+:global(.edit-page) {
+  min-height: 100vh;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 75px 24px 64px;
+  box-sizing: border-box;
+  background: #fbf7ef;
+  color: #24211d;
+}
+
+:global(.edit-card) {
+  width: min(100%, 812px);
+  margin: 0 auto;
+  padding: 34px;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #e6dac9;
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 18px 50px rgba(36, 33, 29, 0.08);
+}
+
+:global(.edit-card h1) {
+  margin: 0 0 56px;
+  text-align: center;
+  color: #273f32;
+  font-size: 64px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+:global(.edit-description) {
+  margin: -38px 0 34px;
+  text-align: center;
+  color: #6f6258;
+}
+
+:global(.edit-card form) {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+
+:global(.form-group) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+:global(.form-group label) {
+  color: #273f32;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+:global(.form-group input) {
+  width: 100%;
+  min-width: 0;
+  height: 60px;
+  border: 1px solid #dfd4c3;
+  border-radius: 14px;
+  background: #fffaf2;
+  color: #24211d;
+  padding: 0 22px;
+  box-sizing: border-box;
+  font-size: 18px;
+  outline: none;
+}
+
+:global(.form-group input:focus) {
+  border-color: #6f8b72;
+  box-shadow: 0 0 0 4px rgba(111, 139, 114, 0.18);
+}
+
+:global(.form-group small) {
+  color: #6f6258;
+}
+
+:global(.edit-error-message) {
+  margin: 0;
+  color: #b54735;
+}
+
+:global(.edit-button-group) {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 44px;
+  flex-wrap: wrap;
+}
+
+:global(.back-button),
+:global(.save-button) {
+  width: 180px;
+  max-width: 100%;
+  height: 60px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+:global(.back-button) {
+  background: #f7f0e7;
+  color: #24211d;
+}
+
+:global(.save-button) {
+  background: #273f32;
+  color: #fffaf2;
+}
+
+:global(.back-button:hover),
+:global(.save-button:hover) {
+  background: #1e3127;
+  color: #fffaf2;
+}
+
+@media (max-width: 720px) {
+  :global(.edit-page) {
+    padding-top: 54px;
+  }
+
+  :global(.edit-card) {
+    padding: 24px;
+  }
+
+  :global(.edit-card h1) {
+    font-size: 42px;
+  }
+
+  :global(.edit-button-group) {
+    flex-direction: column;
+  }
+
+  :global(.back-button),
+  :global(.save-button) {
+    width: 100%;
+  }
+}

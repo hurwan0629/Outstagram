@@ -1,0 +1,146 @@
+.page {
+  min-height: 100vh;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 132px 24px 80px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(182, 106, 80, 0.16), transparent 30%),
+    linear-gradient(135deg, #fffaf2 0%, #f4efe4 48%, #e8f0e7 100%);
+  color: #24211d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  margin: 0 0 48px;
+  font-family: "Cookie", "Brush Script MT", cursive;
+  font-size: clamp(64px, 9vw, 120px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #273f32;
+  text-shadow: 0 10px 30px rgba(39, 63, 50, 0.12);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  width: min(100%, 621px);
+  display: grid;
+  gap: 20px;
+  padding: 34px;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid rgba(36, 33, 29, 0.08);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 70px rgba(36, 33, 29, 0.11);
+  backdrop-filter: blur(12px);
+}
+
+.form input {
+  width: 100%;
+  height: 62px;
+  min-width: 0;
+  border: 1px solid #dfd4c3;
+  border-radius: 14px;
+  background: #fffdf8;
+  padding: 0 22px;
+  box-sizing: border-box;
+  color: #24211d;
+  font-size: 17px;
+  outline: none;
+}
+
+.form input:focus {
+  border-color: #6f8b72;
+  box-shadow: 0 0 0 4px rgba(111, 139, 114, 0.18);
+}
+
+.buttons {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.buttons button {
+  width: min(156px, 100%);
+  height: 52px;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #273f32;
+  color: #fffaf2;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(39, 63, 50, 0.18);
+}
+
+.buttons button:hover:not(:disabled) {
+  background: #1e3127;
+}
+
+.buttons button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.signupButton {
+  background: #b66a50 !important;
+}
+
+.errorMessage {
+  margin-top: 26px;
+  color: #b54735;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 96px;
+    padding-inline: 18px;
+  }
+
+  .logo {
+    margin-bottom: 44px;
+  }
+
+  .form {
+    gap: 18px;
+    padding: 24px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-top: 72px;
+  }
+
+  .logo {
+    font-size: 56px;
+  }
+
+  .form {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .form input,
+  .buttons button {
+    height: 54px;
+    font-size: 15px;
+  }
+}

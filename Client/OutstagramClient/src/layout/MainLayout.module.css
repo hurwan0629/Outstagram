@@ -1,0 +1,44 @@
+.layout {
+  min-height: 100vh;
+  background: #fbf7ef;
+}
+
+.header {
+  width: min(100%, 1280px);
+  height: 84px;
+  margin: 0 auto;
+  padding: 24px 28px 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  border: 0;
+  background: transparent;
+  color: #273f32;
+  font-family: "Cookie", "Brush Script MT", cursive;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.logo:hover {
+  color: #b66a50;
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .header {
+    height: 68px;
+    padding: 18px 18px 8px;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+}

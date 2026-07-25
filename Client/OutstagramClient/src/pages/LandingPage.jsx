@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
+import styles from "./LandingPage.module.css"
 
 
 const LOGIN_API_URL = "http://localhost:8080/api/auth/login"
@@ -60,11 +61,11 @@ export default function LandingPage() {
 
 
     return (
-        <main className="container">
-            <h1 style={{ fontSize: "2.5rem", marginBottom: "30px" }}><strong>Outstargram</strong></h1>
+        <main className={styles.page}>
+            <h1 className={styles.logo}><strong>Outstargram</strong></h1>
 
             {/* 아이디 비밀번호 입력창 */}
-            <form className="login-form" onSubmit={e => handleSubmit(e, navigate)}>
+            <form className={styles.form} onSubmit={e => handleSubmit(e, navigate)}>
                 <div>
                     <input id="userid" type="text" placeholder="아이디를 입력하세요" value={userid}
                         onChange={(e) => setUserid(e.target.value)} />
@@ -75,13 +76,13 @@ export default function LandingPage() {
                 </div>
 
                 {/* 로그인, 회원가입 버튼 */}
-                <div className="buttons" style={{}}>
+                <div className={styles.buttons}>
                     <button type="submit" disabled={loading}>{loading ? "로그인 중..." : "로그인"}</button>
-                    <button type="button" className="signupButton" onClick={signupClick} >회원가입</button>
+                    <button type="button" className={styles.signupButton} onClick={signupClick} >회원가입</button>
                 </div>
             </form>
 
-            {error && <p className="error-message">{error}</p>}
+            {error && <p className={styles.errorMessage}>{error}</p>}
 
         </main>
     )

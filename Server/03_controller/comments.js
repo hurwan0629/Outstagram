@@ -17,6 +17,9 @@ export async function createComment(req, res) {
   try {
     const postId=req.params.postId
     const user_id = req.id
+    logger("/03_controller/comments.js createComment",
+      `body: ${JSON.stringify(req.body)}`
+    )
     const {content}=req.body
 
     

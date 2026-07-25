@@ -1,0 +1,271 @@
+:global(body) {
+  margin: 0;
+  background: #fbf7ef;
+}
+
+:global(#post-container) {
+  width: min(100%, 1280px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 44px;
+  box-sizing: border-box;
+  background: #fbf7ef;
+  color: #24211d;
+}
+
+:global(#post-container) h1 {
+  margin: 0 0 28px;
+  color: #273f32;
+  font-size: 28px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+:global(#post-author-container) {
+  min-height: 214px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 34px 64px;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #e6dac9;
+  border-radius: 24px 24px 0 0;
+  background: #fffdf8;
+  box-shadow: 0 18px 50px rgba(36, 33, 29, 0.08);
+}
+
+:global(#post-author-container img) {
+  width: 132px;
+  height: 132px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #edf3ec;
+}
+
+:global(#post-author-container button) {
+  margin-left: auto;
+  border: 0;
+  border-radius: 999px;
+  background: #f7f0e7;
+  padding: 8px 14px;
+  box-sizing: border-box;
+  min-width: 0;
+  cursor: pointer;
+}
+
+:global(#post-author-container button h1) {
+  margin: 0;
+  font-size: 16px;
+}
+
+:global(#user h3) {
+  margin: 0;
+  color: #273f32;
+  font-size: 38px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+:global(#post-post-comment-container) {
+  display: grid;
+  grid-template-columns: minmax(0, 512px) minmax(0, 1fr);
+  gap: 58px;
+  padding: 44px 64px 72px;
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #e6dac9;
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  background: #fffdf8;
+}
+
+:global(#post-img-container) {
+  min-height: 565px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: #edf3ec;
+  scroll-snap-type: x proximity;
+}
+
+:global(#post-img-container img) {
+  width: min(100%, 360px);
+  min-width: 0;
+  flex: 0 0 min(100%, 360px);
+  height: 565px;
+  object-fit: cover;
+  border-radius: 12px;
+  scroll-snap-align: start;
+}
+
+:global(#post-img-container h4) {
+  margin: auto;
+  color: #6f6258;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+:global(#post-title-content-container),
+:global(#post-comments-container) {
+  border: 1px solid #e6dac9;
+  border-radius: 18px;
+  background: #fbf7ef;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+:global(#post-title-content-container) {
+  min-height: 296px;
+  padding: 24px 30px;
+  box-sizing: border-box;
+}
+
+:global(#post-owner-selection) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+:global(#post-owner-selection button),
+:global(#editing-space button),
+:global(#post-comment-write button),
+:global(#post-comment button) {
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #273f32;
+  color: #fffaf2;
+  padding: 0 14px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+:global(#content-space h3) {
+  margin: 0 0 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e1d5c4;
+  color: #273f32;
+  font-size: 28px;
+}
+
+:global(#content-space p) {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+:global(#editing-space input),
+:global(#editing-space textarea),
+:global(#post-comment-write input) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #dfd4c3;
+  border-radius: 12px;
+  background: #fffaf2;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+
+:global(#editing-space textarea) {
+  min-height: 140px;
+  margin-top: 10px;
+  resize: vertical;
+}
+
+:global(#editing-space img) {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+:global(#post-comments-container) {
+  min-height: 225px;
+  margin-top: 0;
+  padding: 38px 31px 28px;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+}
+
+:global(#post-comment-write) {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+:global(#post-comment) {
+  padding: 12px 0;
+  border-top: 1px solid #e1d5c4;
+}
+
+:global(#post-comment h5),
+:global(#post-comment p) {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 980px) {
+  :global(#post-container) {
+    padding: 24px 18px;
+  }
+
+  :global(#post-author-container) {
+    padding: 28px;
+    flex-wrap: wrap;
+  }
+
+  :global(#post-post-comment-container) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  :global(#post-comments-container) {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  :global(#post-container) {
+    padding: 18px;
+  }
+
+  :global(#post-author-container) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :global(#post-author-container button) {
+    margin-left: 0;
+  }
+
+  :global(#user h3) {
+    font-size: 26px;
+  }
+
+  :global(#post-img-container),
+  :global(#post-img-container img) {
+    min-height: 320px;
+    height: 320px;
+  }
+
+  :global(#post-img-container img) {
+    width: 280px;
+    flex-basis: 280px;
+  }
+
+  :global(#post-comment-write) {
+    flex-direction: column;
+  }
+}

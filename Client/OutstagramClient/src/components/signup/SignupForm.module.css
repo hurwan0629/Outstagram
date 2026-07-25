@@ -1,0 +1,145 @@
+.form {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputGroup {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inputGroup label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #273f32;
+}
+
+.inputGroup input {
+  width: 100%;
+  height: 60px;
+  min-width: 0;
+  border: 1px solid #dfd4c3;
+  border-radius: 14px;
+  background: #fffaf2;
+  color: #24211d;
+  padding: 0 20px;
+  box-sizing: border-box;
+  font-size: 17px;
+  outline: none;
+}
+
+.inputGroup input:focus {
+  border-color: #6f8b72;
+  box-shadow: 0 0 0 4px rgba(111, 139, 114, 0.18);
+}
+
+.inputRow,
+.emailRow {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.inputRow {
+  grid-template-columns: minmax(0, 1fr) 132px;
+}
+
+.emailRow {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 132px;
+}
+
+.emailRow span {
+  color: #6f6258;
+  text-align: center;
+  font-size: 30px;
+}
+
+.inputRow button,
+.emailRow button,
+.submitButton {
+  height: 60px;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #273f32;
+  color: #fffaf2;
+  padding: 0 18px;
+  box-sizing: border-box;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inputRow button,
+.emailRow button {
+  background: #b66a50;
+}
+
+.inputRow button:hover,
+.emailRow button:hover,
+.submitButton:hover:not(:disabled) {
+  background: #1e3127;
+}
+
+.submitButton {
+  width: 270px;
+  justify-self: center;
+  margin-top: 32px;
+  font-size: 22px;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.validMessage,
+.invalidMessage {
+  margin: -2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.validMessage {
+  color: #23834f;
+}
+
+.invalidMessage {
+  color: #c2412d;
+}
+
+@media (max-width: 760px) {
+  .inputRow,
+  .emailRow {
+    grid-template-columns: 1fr;
+  }
+
+  .emailRow span {
+    height: 12px;
+    font-size: 18px;
+    line-height: 12px;
+  }
+
+  .submitButton {
+    width: 100%;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .inputGroup input,
+  .inputRow button,
+  .emailRow button,
+  .submitButton {
+    height: 54px;
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}

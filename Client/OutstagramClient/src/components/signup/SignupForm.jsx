@@ -35,6 +35,16 @@ export default function SignupForm() {
         return `${emailId}@${emailDomain}`
     }
 
+    const userIdValue = signupData.userId.trim()
+    const passwordValue = signupData.password
+    const passwordConfirmValue = signupData.passwordConfirm
+    const emailValue = getFullEmail()
+
+    const isUserIdValid = /^[a-z0-9]{4,12}$/.test(userIdValue)
+    const isPasswordValid = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/.test(passwordValue)
+    const isPasswordConfirmValid = passwordConfirmValue.length > 0 && passwordValue === passwordConfirmValue
+    const isEmailFormatValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailValue)
+
     // 입력값 변경
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -262,6 +272,16 @@ export default function SignupForm() {
                         중복 확인
                     </button>
                 </div>
+
+                {userIdValue && (
+                    <p className={isUserIdValid && idChecked ? styles.validMessage : styles.invalidMessage}>
+                        {isUserIdValid
+                            ? idChecked
+                                ? "사용 가능한 아이디입니다."
+                                : "아이디 형식은 맞습니다. 중복 확인을 해주세요."
+                            : "아이디는 영문 소문자와 숫자 4~12자로 입력해주세요."}
+                    </p>
+                )}
             </div>
 
             {/* 비밀번호 입력 */}
@@ -276,6 +296,14 @@ export default function SignupForm() {
                     onChange={handleChange}
                     placeholder="비밀번호를 입력하세요"
                 />
+
+                {passwordValue && (
+                    <p className={isPasswordValid ? styles.validMessage : styles.invalidMessage}>
+                        {isPasswordValid
+                            ? "사용 가능한 비밀번호입니다."
+                            : "영문, 숫자, 특수문자를 포함해 8자 이상 입력해주세요."}
+                    </p>
+                )}
             </div>
 
             {/* 비밀번호 확인 */}
@@ -292,6 +320,14 @@ export default function SignupForm() {
                     onChange={handleChange}
                     placeholder="비밀번호를 다시 입력하세요"
                 />
+
+                {passwordConfirmValue && (
+                    <p className={isPasswordConfirmValid ? styles.validMessage : styles.invalidMessage}>
+                        {isPasswordConfirmValid
+                            ? "비밀번호가 일치합니다."
+                            : "비밀번호가 일치하지 않습니다."}
+                    </p>
+                )}
             </div>
 
             {/* 이메일 입력 */}
@@ -323,6 +359,16 @@ export default function SignupForm() {
                         중복 확인
                     </button>
                 </div>
+
+                {(signupData.emailId || signupData.emailDomain) && (
+                    <p className={isEmailFormatValid && emailChecked ? styles.validMessage : styles.invalidMessage}>
+                        {isEmailFormatValid
+                            ? emailChecked
+                                ? "사용 가능한 이메일입니다."
+                                : "이메일 형식은 맞습니다. 중복 확인을 해주세요."
+                            : "올바른 이메일 형식으로 입력해주세요."}
+                    </p>
+                )}
             </div>
 
             {/* 이름 입력 */}

@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router"
 import handleLogout from "../utils/logout"
+import { formatDateTime } from "../utils/formatDate"
+import styles from "./MainPage.module.css"
 
 export default function Mainpage() {
     const API_URL = "http://localhost:8080/api/posts"
@@ -50,8 +52,8 @@ export default function Mainpage() {
     if (error) return <h2>{error}</h2>
 
     return (
-      <div>
-        <div >
+      <div className={styles.page}>
+        <div className={styles.toolbar}>
           <input type="text" placeholder="검색어를 입력하세요" value={keyword} onChange={(e) => setKeyword(e.target.value)}/>
           <button onClick={async () => {
             setPage(1)
@@ -67,19 +69,19 @@ export default function Mainpage() {
         </div>
         
         <hr />
-        <div>
+        <div className={styles.tableHeader}>
             <p>제목</p>
             <p>작성일시</p>
             <p>작성자</p>
         </div>
         <hr />
-        <div>
+        <div className={styles.board}>
             <ul className="post-list">
               {posts.map((post) => (
                 <li key={post.postId} className="post-item" onClick={() => navigate(`/post/${post.postId}`)}>
                   <h3>{post.title}</h3>
                   <p>{post.content}</p>
-                  <p>작성일 : {post.createdAt.split("T")[0]} {post.createdAt.split("T")[1].substring(0, 5)}</p>
+                  <p>작성일 : {formatDateTime(post.createdAt)}</p>
                   <p>작성자 : {post.authorUserid}</p>
                   <p>조회수 : {post.viewCount}</p>
                 </li>))}
@@ -91,7 +93,7 @@ export default function Mainpage() {
               setPage(page + 1)
             }}>다음</button>
         </div>
-        <button  onClick={() => {navigate("/write")}}>📝</button>
+        <button className={styles.writeButton} onClick={() => {navigate("/write")}}>📝</button>
       </div>
     )
 }

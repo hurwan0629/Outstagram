@@ -3,6 +3,7 @@ import { useNavigate } from "react-router"
 import { createPostApi } from "../api/post.js"
 // import "./PostWitePage.css"
 import { useState } from "react"
+import "./PostWritePage.module.css"
 
 export default function PostWritePage() {
   const [title, setTitle] = useState("")

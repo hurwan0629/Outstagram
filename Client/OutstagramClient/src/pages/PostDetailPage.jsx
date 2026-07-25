@@ -7,6 +7,8 @@ import { changeBookmarkedState } from "../api/bookmarks"
 import Bookmark from "../components/Bookmark"
 import config from "../utils/config"
 import apiFetch from "../api/apiClient"
+import { formatDateTime } from "../utils/formatDate"
+import "./PostDetailPage.module.css"
 
 
 // [2026-07-23 09:00:40]
@@ -116,9 +118,16 @@ export default function PostDetailPage() {
     navigate("/")
   }
 
+  function startEditing() {
+    setTitleInput(post?.title || "")
+    setContentInput(post?.content || "")
+    setExistingImageUrls(post?.imageUrls || [])
+    setNewImages([])
+    setIsEditing(true)
+  }
+
   return (
     <>
-      <h1>포스트 상세 페이지 및 수정</h1>
       <div id="post-container">
         {/* 상단에 사용자 아이디 및 빈 프로필 */}
         <div id="post-author-container">
@@ -138,7 +147,7 @@ export default function PostDetailPage() {
           {/* 좌측에는 업로드 이미지 최대 3개까지 스크롤 방식으로 나열 */}
           <div id="post-img-container">
             {
-              post?.imageUrls 
+              post?.imageUrls?.length > 0
               ? post.imageUrls.map((imgUrl, index) => {
                 return <img src={`${config.host.origin}${imgUrl}`} key={imgUrl} alt="이미지" />
               })
@@ -158,7 +167,7 @@ export default function PostDetailPage() {
                   ? <button onClick={() => {
                     setIsEditing(prev => !prev)
                   }}>수정 취소하기</button>
-                  : <button onClick={() => setIsEditing(prev => !prev)}>수정하기</button>
+                  : <button onClick={startEditing}>수정하기</button>
                 }
                 {/* 삭제하기 -> 삭제 요청 보내기 */}
                 <button onClick={async () => {
@@ -214,7 +223,7 @@ export default function PostDetailPage() {
               : (<div id="content-space">
               <h3>{ post?.title || "제목이 존재하지 않습니다." }</h3>
               <p>{ post?.content || "내용이 존재하지 않습니다." }</p>
-              <p>{ post?.updatedAt || post?.createdAt || "0000-00-00" }</p>
+              <p>{formatDateTime(post?.updatedAt || post?.createdAt)}</p>
             </div>)
             }
 
@@ -254,7 +263,7 @@ export default function PostDetailPage() {
                         setCommentList(comments)
                       }}>댓글 삭제하기</button>
                     }
-                    <p>작성일: {comment.createdAt || "0000-00-00"}</p>
+                    <p>작성일: {formatDateTime(comment.createdAt)}</p>
                   </div>
                 )
               })

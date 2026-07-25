@@ -1,0 +1,47 @@
+.page {
+  min-height: 100vh;
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 80% 8%, rgba(111, 139, 114, 0.18), transparent 30%),
+    linear-gradient(135deg, #fffaf2 0%, #fbf7ef 54%, #eef4ec 100%);
+  color: #24211d;
+}
+
+.container {
+  width: min(100%, 812px);
+  margin: 0 auto;
+  padding: 34px;
+  box-sizing: border-box;
+  border: 1px solid rgba(36, 33, 29, 0.08);
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.86);
+  box-shadow: 0 24px 70px rgba(36, 33, 29, 0.11);
+  backdrop-filter: blur(12px);
+}
+
+.title {
+  margin: 0 0 42px;
+  text-align: center;
+  font-size: clamp(44px, 6vw, 70px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #273f32;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 54px;
+  }
+
+  .container {
+    padding: 24px;
+  }
+
+  .title {
+    margin-bottom: 32px;
+  }
+}

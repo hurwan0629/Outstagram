@@ -3,6 +3,8 @@ import { useNavigate } from "react-router";
 import DeleteAccount from "../components/deleteaccount/DeleteAccount";
 import DeleteAccountModel from "../components/deleteaccount/DeleteAccount";
 import config from "../utils/config";
+import { formatDateTime } from "../utils/formatDate";
+import "./MyPage.module.css";
 
 const API_URL = "http://localhost:8080/api/users";
 
@@ -192,10 +194,6 @@ function MyPage() {
 
     return (
         <div className="mypage-layout">
-            <aside className="sidebar">
-                <div className="logo">Outstagram</div>
-            </aside>
-
             <main className="mypage-container">
                 <section className="profile-section">
                     <div className="profile-left">
@@ -238,12 +236,12 @@ function MyPage() {
                         <div className="profile-date">
                             <p>
                                 <span>생성일</span>
-                                {formatDate(user.createdAt)}
+                                {formatDateTime(user.createdAt)}
                             </p>
 
                             <p>
                                 <span>마지막 수정일</span>
-                                {formatDate(user.updatedAt)}
+                                {formatDateTime(user.updatedAt)}
                             </p>
                         </div>
                     </div>
@@ -294,7 +292,7 @@ function MyPage() {
                                         onClick={() => navigate(`/post/${item.postId}`)}
                                     >
                                         <span>{item.title}</span>
-                                        <span> | {formatDate(item.createdAt)}</span>
+                                        <span> | {formatDateTime(item.createdAt)}</span>
                                     </button>
                                 ))
                             )}
@@ -311,14 +309,6 @@ function MyPage() {
             />
         </div>
     );
-}
-
-function formatDate(dateValue) {
-    if (!dateValue) {
-        return "-";
-    }
-
-    return new Date(dateValue).toLocaleDateString("ko-KR");
 }
 
 export default MyPage;
