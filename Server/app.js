@@ -13,8 +13,8 @@ const app = express()
 app.use(
     cors({
         origin: `http://${config.client.address}:${config.client.port}`,
-        methods: ["GET", "POST", "PUT", "DELETE"],
-        allowedHeaders: ["Content-Type"]
+        // methods: ["GET", "POST", "PUT", "DELETE"],
+        // allowedHeaders: ["Content-Type"]
     })
 )
 
